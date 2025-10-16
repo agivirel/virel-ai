@@ -20,7 +20,7 @@ app = FastAPI(title="VIREL AGI Backend")
 # --- Разрешим запросы от фронта ---
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # при деплое укажи домен, например ["https://virel-ai.vercel.app"]
+    allow_origins=["*"],  # при деплое укажи домен, например ["https://virel-ai.onrender.com"]
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -48,13 +48,3 @@ async def ask_virel(data: Query):
 @app.get("/")
 def home():
     return {"VIREL": "AGI Alliance Group backend operational ✅"}
-
-
-# ✅ Добавляем обработчик для Vercel (Serverless function handler)
-# Это нужно, чтобы FastAPI корректно работал на Vercel
-# (где каждый endpoint — это серверлесс-функция)
-from fastapi.middleware.wsgi import WSGIMiddleware
-
-def handler(request, context):
-    """Vercel entrypoint"""
-    return app(request.scope, request.receive, request.send)
