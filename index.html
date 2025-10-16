@@ -124,7 +124,6 @@
       .avatar{width:80px;height:80px}
     }
 
-    /* === ЭКРАН ЗАГРУЗКИ === */
     #virel-loader {
       position: fixed;
       inset: 0;
@@ -152,7 +151,6 @@
 <body>
   <canvas id="neural-bg"></canvas>
 
-  <!-- ЭКРАН ЗАГРУЗКИ -->
   <div id="virel-loader">
     <div class="loader-content">
       <div class="logo-glow">VIREL</div>
@@ -161,7 +159,6 @@
     </div>
   </div>
 
-  <!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
   <div class="chat-container" role="main" aria-label="VIREL chat interface">
     <div class="avatar-section">
       <div class="avatar" id="avatar" title="VIREL avatar">
@@ -198,7 +195,6 @@
   </div>
 
   <script>
-    // === Эффект загрузки ядра VIREL ===
     window.addEventListener("load", () => {
       const loader = document.getElementById("virel-loader");
       const loaderText = document.getElementById("loader-text");
@@ -222,13 +218,11 @@
       }, 1200);
     });
 
-    // === Нейронный фон ===
     const canvas = document.getElementById('neural-bg');
     const ctx = canvas.getContext('2d');
     let w, h, lines = [];
     function resize() { w = canvas.width = innerWidth; h = canvas.height = innerHeight;
-      lines = Array.from({ length: 40 }, () => ({ x: Math.random() * w, y: Math.random() * h, dx: (Math.random() - 0.5) * 0.7, dy: (Math.random() - 0.5) * 0.7 }));
-    }
+      lines = Array.from({ length: 40 }, () => ({ x: Math.random() * w, y: Math.random() * h, dx: (Math.random() - 0.5) * 0.7, dy: (Math.random() - 0.5) * 0.7 })); }
     addEventListener('resize', resize); resize();
     function animateBg() { ctx.clearRect(0, 0, w, h); ctx.strokeStyle = 'rgba(0,180,255,0.18)'; ctx.lineWidth = 1.2;
       lines.forEach((p,i)=>{p.x+=p.dx;p.y+=p.dy;if(p.x<0||p.x>w)p.dx*=-1;if(p.y<0||p.y>h)p.dy*=-1;
@@ -246,7 +240,8 @@
       chatBox.appendChild(el); chatBox.scrollTop=chatBox.scrollHeight;}
 
     async function generateVirelReply(userText){
-      try{const res=await fetch("http://localhost:8000/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:userText})});
+      try{
+        const res=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:userText})});
         if(!res.ok)throw new Error("Ошибка при обращении к серверу");
         const data=await res.json(); return data.reply||"Ответ не получен от сервера.";
       }catch(err){console.error("Ошибка запроса:",err);return"Не удалось связаться с сервером VIREL. Проверь подключение.";}}
